@@ -74,7 +74,7 @@ void doWork(AbstractDrinking* abs)
 }
 void test()
 {
-	doWork(new Coffe);
+	doWork(new Coffe);//AbstractDrinking * abs = new Coffe
 	cout << "---------------------------" << endl;
 	doWork(new Tea);
 }
