@@ -3,11 +3,20 @@ using namespace std;
 #include"woker_Manager.h"
 #include"woker.h"
 #include"employee.h"
+#include"Boss.h"
+#include"manager.h"
 int main()
 {
 	Woker* woker = NULL;
 	woker = new Employee(1, "高斯", 1);
 	woker->ShowInfo();
+	delete woker;
+	woker = new Manager(2, "张良", 2);
+	woker->ShowInfo();
+	delete woker;
+	woker = new Boss(3, "宫本武藏", 3);
+	woker->ShowInfo();
+	delete woker;
 	//WokerManager wm;
 	//int choice = 0;//保存用户选择
 	//while (true)
