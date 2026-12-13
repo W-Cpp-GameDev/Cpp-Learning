@@ -1,6 +1,10 @@
 ﻿#pragma once//防止头文件重复包含
 #include<iostream>//包含输入输出流的头文件
 using namespace std;//使用标准命名空间
+#include"woker.h"
+#include"Boss.h"
+#include"employee.h"
+#include"manager.h"
 class WokerManager
 {
 public:
@@ -13,4 +17,10 @@ public:
 	~WokerManager();
 	//退出函数
 	void ExitSystem();
+	//记录当前人数
+	int m_EmpNum;
+	//职工数组指针
+	Woker ** m_EmpArry;
+	//添加职工
+	void Addnum();
 };

@@ -2,6 +2,7 @@
 #include<iostream>
 using namespace std;
 #include<string>
+
 class Woker
 {
 public:
@@ -15,5 +16,6 @@ public:
 	string m_name;
 	// 部门编号
 	int m_DeptId;
+	
 	
 };
