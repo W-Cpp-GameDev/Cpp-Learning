@@ -5,6 +5,8 @@ using namespace std;//使用标准命名空间
 #include"Boss.h"
 #include"employee.h"
 #include"manager.h"
+#include<fstream>
+#define FILENAME "emFile.txt"
 class WokerManager
 {
 public:
@@ -23,4 +25,6 @@ public:
 	Woker ** m_EmpArry;
 	//添加职工
 	void Addnum();
+	//保存文件
+	void save();
 };

@@ -4,6 +4,19 @@ WokerManager::WokerManager()
 	this->m_EmpNum = 0;
 	this->m_EmpArry = NULL;
 }
+//保存文件
+void WokerManager::save()
+{
+	ofstream ofs;
+	ofs.open("FILENAME", ios::out);
+	for (int i = 0;i < this->m_EmpNum;i++)
+	{
+		ofs << this->m_EmpArry[i]->m_Id << " "
+			<< this->m_EmpArry[i]->m_name << " "
+			<< this->m_EmpArry[i]->m_DeptId << endl;
+	}
+	ofs.close();
+}
 WokerManager::~WokerManager()
 {
 
@@ -90,6 +103,7 @@ void WokerManager::Addnum()
 			this->m_EmpNum = newSize;
 			//提示添加成功
 			cout << "恭喜哦添加成功" << addnum<<"名职工" << endl;
+			this->save();
 
 		}
 	}
