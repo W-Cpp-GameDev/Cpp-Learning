@@ -6,6 +6,8 @@ using namespace std;
 class Woker
 {
 public:
+	virtual ~Woker() = default;
+
 	//显示个人信息
 	virtual void ShowInfo() = 0;
 	//获取岗位名称
@@ -15,7 +17,7 @@ public:
 	// 职工姓名
 	string m_name;
 	// 部门编号
-	int m_DeptId;
+	int m_DeptId = 0;
 	
 	
 };

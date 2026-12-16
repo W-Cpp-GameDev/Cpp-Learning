@@ -1,8 +1,22 @@
 ﻿#include"woker_Manager.h"
 WokerManager::WokerManager()
 {
-	this->m_EmpNum = 0;
-	this->m_EmpArry = NULL;
+	//1.文件不存在
+	ifstream ifs;
+	ifs.open(FILENAME, ios::in);
+	if (!ifs.is_open())
+	{
+		cout << "文件不存在" << endl;
+		//文件初始化
+		this->m_EmpNum = 0;
+		this->m_EmpArry = NULL;
+		//初始化文件是否为空
+		this->m_FileEmp = true;
+		ifs.close();
+		return;
+	}
+	
+	
 }
 //保存文件
 void WokerManager::save()
