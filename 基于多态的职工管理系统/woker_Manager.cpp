@@ -109,17 +109,19 @@ void WokerManager::Addnum()
 			}
 			//将创建职工职责,保存到数组中
 			newSpace[this->m_EmpNum + i] = woker;
-			//释放原有内存
-			delete[] this->m_EmpArry;
-			//更改新空间指向
-			this->m_EmpArry = newSpace;
-			//更改新的职工人数
-			this->m_EmpNum = newSize;
-			//提示添加成功
-			cout << "恭喜哦添加成功" << addnum<<"名职工" << endl;
-			this->save();
 
 		}
+		
+		//释放原有内存
+		delete[] this->m_EmpArry;
+		//更改新空间指向
+		this->m_EmpArry = newSpace;
+		//更改新的职工人数
+		this->m_EmpNum = newSize;
+
+		//提示添加成功
+		cout << "恭喜哦添加成功" << addnum << "名职工" << endl;
+		this->save();
 	}
 	else
 	{
