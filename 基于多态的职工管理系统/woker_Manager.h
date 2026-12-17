@@ -6,6 +6,7 @@ using namespace std;//使用标准命名空间
 #include"employee.h"
 #include"manager.h"
 #include<fstream>
+#include<vector>
 #define FILENAME "emFile.txt"
 class WokerManager
 {
@@ -21,8 +22,8 @@ public:
 	void ExitSystem();
 	//记录当前人数
 	int m_EmpNum;
-	//职工数组指针
-	Woker ** m_EmpArry;
+	//职工数组
+	vector<Woker*> m_EmpArry;
 	//添加职工
 	void Addnum();
 	//保存文件

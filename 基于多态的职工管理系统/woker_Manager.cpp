@@ -1,6 +1,12 @@
 ﻿#include"woker_Manager.h"
+#include <limits>
+
 WokerManager::WokerManager()
 {
+	this->m_EmpNum = 0;
+	this->m_EmpArry.clear();
+	this->m_FileEmp = true;
+
 	//1.文件不存在
 	ifstream ifs;
 	ifs.open(FILENAME, ios::in);
@@ -9,8 +15,20 @@ WokerManager::WokerManager()
 		cout << "文件不存在" << endl;
 		//文件初始化
 		this->m_EmpNum = 0;
-		this->m_EmpArry = NULL;
+		this->m_EmpArry.clear();
 		//初始化文件是否为空
+		this->m_FileEmp = true;
+		ifs.close();
+		return;
+	}
+	//2.文件为空
+	char ch;
+	ifs >> ch;
+	if (ifs.eof())
+	{
+		cout << "文件为空" << endl;
+		this->m_EmpNum = 0;
+		this->m_EmpArry.clear();
 		this->m_FileEmp = true;
 		ifs.close();
 		return;
@@ -22,7 +40,7 @@ WokerManager::WokerManager()
 void WokerManager::save()
 {
 	ofstream ofs;
-	ofs.open("FILENAME", ios::out);
+	ofs.open(FILENAME, ios::out);
 	for (int i = 0;i < this->m_EmpNum;i++)
 	{
 		ofs << this->m_EmpArry[i]->m_Id << " "
@@ -33,7 +51,12 @@ void WokerManager::save()
 }
 WokerManager::~WokerManager()
 {
-
+	for (Woker* woker : this->m_EmpArry)
+	{
+		delete woker;
+	}
+	this->m_EmpArry.clear();
+	this->m_EmpNum = 0;
 }
 //菜单展示
 void WokerManager::ShowMenu()
@@ -61,21 +84,25 @@ void WokerManager::Addnum()
 	cout << "请输入您要添加的职工数量" << endl;
 	int addnum = 0;
 	cin >> addnum;
-	if (addnum > 0)
+	if (cin.fail())
+	{
+		cin.clear();
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		cout << "您输入的数字有误" << endl;
+		return;
+	}
+	if (addnum > 0 && this->m_EmpNum >= 0 && addnum <= numeric_limits<int>::max() - this->m_EmpNum)
 	{
 		//添加
 		//计算添加的新空间的大小
 		int newSize = this->m_EmpNum + addnum;//新空间大小 = 原来记录人数 + 新增人数
 
-		//开辟新空间
-		Woker** newSpace = new Woker * [newSize];
+		//开辟临时新空间
+		vector<Woker*> newSpace(static_cast<size_t>(newSize), NULL);
 		//将原来空间下的数据,拷贝到新空间下
-		if (this->m_EmpArry != NULL)
+		for (int i = 0;i < this->m_EmpNum;i++)
 		{
-			for (int i = 0;i < this->m_EmpNum;i++)
-			{
-				newSpace[i] = this->m_EmpArry[i];
-			}
+			newSpace.at(static_cast<size_t>(i)) = this->m_EmpArry.at(static_cast<size_t>(i));
 		}
 		//批量添加新数据
 		for (int i = 0;i < addnum ; ++i)
@@ -92,6 +119,13 @@ void WokerManager::Addnum()
 			cout << "2,经理" << endl;
 			cout << "3,老板" << endl;
 			cin >> dSelect;
+			while (cin.fail() || dSelect < 1 || dSelect > 3)
+			{
+				cin.clear();
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+				cout << "岗位选择无效，请输入1、2或3" << endl;
+				cin >> dSelect;
+			}
 			Woker* woker = NULL;
 			switch (dSelect)
 			{
@@ -105,20 +139,26 @@ void WokerManager::Addnum()
 				woker = new Boss(id, name, 3);
 				break;
 			default:
-				break;
+				cout << "岗位选择无效，添加已取消" << endl;
+				return;
 			}
 			//将创建职工职责,保存到数组中
-			newSpace[this->m_EmpNum + i] = woker;
+			int newIndex = this->m_EmpNum + i;
+			if (newIndex < 0 || newIndex >= newSize)
+			{
+				delete woker;
+				cout << "职工数量计算错误，添加已取消" << endl;
+				return;
+			}
+			newSpace.at(static_cast<size_t>(newIndex)) = woker;
 
 		}
 		
-		//释放原有内存
-		delete[] this->m_EmpArry;
-		//更改新空间指向
+		//更新职工数组
 		this->m_EmpArry = newSpace;
 		//更改新的职工人数
 		this->m_EmpNum = newSize;
-
+		this->m_FileEmp = false;
 		//提示添加成功
 		cout << "恭喜哦添加成功" << addnum << "名职工" << endl;
 		this->save();
