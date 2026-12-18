@@ -13,7 +13,7 @@ public:
 	//获取岗位名称
 	virtual string getDeptId() = 0;
 	//职工编号
-	int m_Id;
+	int m_Id = 0;
 	// 职工姓名
 	string m_name;
 	// 部门编号

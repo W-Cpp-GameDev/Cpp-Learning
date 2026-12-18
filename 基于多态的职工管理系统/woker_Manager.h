@@ -30,4 +30,6 @@ public:
 	void save();
 	//判断文件是否为空
 	bool m_FileEmp;
+	//统计职工人数
+	int getEmpNum();
 };

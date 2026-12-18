@@ -6,7 +6,7 @@ WokerManager::WokerManager()
 	this->m_EmpNum = 0;
 	this->m_EmpArry.clear();
 	this->m_FileEmp = true;
-
+	getEmpNum();
 	//1.文件不存在
 	ifstream ifs;
 	ifs.open(FILENAME, ios::in);
@@ -30,6 +30,7 @@ WokerManager::WokerManager()
 		this->m_EmpNum = 0;
 		this->m_EmpArry.clear();
 		this->m_FileEmp = true;
+		getEmpNum();
 		ifs.close();
 		return;
 	}
@@ -48,6 +49,22 @@ void WokerManager::save()
 			<< this->m_EmpArry[i]->m_DeptId << endl;
 	}
 	ofs.close();
+}
+int WokerManager::getEmpNum()
+{
+	ifstream ifs;
+	ifs.open(FILENAME, ios::in);
+	int id;
+	string name;
+	int dId;
+	this->m_EmpNum = 0;
+	while (ifs >> id && ifs >> name && ifs >> dId)
+	{
+		this->m_EmpNum++;
+	}
+	ifs.close();
+	cout << "当前职工人数为: " << this->m_EmpNum << endl;
+	return this->m_EmpNum;
 }
 WokerManager::~WokerManager()
 {
