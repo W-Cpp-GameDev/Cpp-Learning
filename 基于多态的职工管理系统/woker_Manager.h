@@ -23,7 +23,7 @@ public:
 	//记录当前人数
 	int m_EmpNum;
 	//职工数组
-	vector<Woker*> m_EmpArry;
+	Woker** m_EmpArry;
 	//添加职工
 	void Addnum();
 	//保存文件
@@ -32,4 +32,6 @@ public:
 	bool m_FileEmp;
 	//统计职工人数
 	int getEmpNum();
+	//初始化员工
+	void init_Emp();
 };

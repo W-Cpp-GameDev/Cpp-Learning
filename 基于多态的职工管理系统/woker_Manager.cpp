@@ -4,7 +4,7 @@
 WokerManager::WokerManager()
 {
 	this->m_EmpNum = 0;
-	this->m_EmpArry.clear();
+	this->m_EmpArry = nullptr;
 	this->m_FileEmp = true;
 	getEmpNum();
 	//1.文件不存在
@@ -15,7 +15,7 @@ WokerManager::WokerManager()
 		cout << "文件不存在" << endl;
 		//文件初始化
 		this->m_EmpNum = 0;
-		this->m_EmpArry.clear();
+		this->m_EmpArry = nullptr;
 		//初始化文件是否为空
 		this->m_FileEmp = true;
 		ifs.close();
@@ -28,15 +28,29 @@ WokerManager::WokerManager()
 	{
 		cout << "文件为空" << endl;
 		this->m_EmpNum = 0;
-		this->m_EmpArry.clear();
+		this->m_EmpArry = nullptr;
 		this->m_FileEmp = true;
 		getEmpNum();
 		ifs.close();
 		return;
 	}
-	
+	//3.文件存在并记录
+	int num = this->getEmpNum();
+	cout << "当前职工人数为: " << num << endl;
+	this->m_EmpNum = num;
+	//开辟空间
+	this->m_EmpArry = new Woker * [this->m_EmpNum];
+	//将文件中的数据保存到数组中
+	this->init_Emp();
+	for (int i = 0; i < this->m_EmpNum; i++)
+	{
+		cout << "职工编号: " << this->m_EmpArry[i]->m_Id
+			<< " 职工姓名: " << this->m_EmpArry[i]->m_name
+			<< " 部门编号: " << this->m_EmpArry[i]->m_DeptId << endl;
+	}
 	
 }
+
 //保存文件
 void WokerManager::save()
 {
@@ -66,13 +80,42 @@ int WokerManager::getEmpNum()
 	cout << "当前职工人数为: " << this->m_EmpNum << endl;
 	return this->m_EmpNum;
 }
+//初始化员工
+void WokerManager::init_Emp()
+{
+	ifstream ifs;
+	ifs.open(FILENAME, ios::in);
+	int id;
+	string name;
+	int dId;
+	int index = 0;
+	while (ifs >> id && ifs >> name && ifs >> dId)
+	{
+		Woker* worker = NULL;
+		if (dId == 1)
+		{
+			worker = new Employee(id, name, dId);
+		}
+		else if (dId == 2)
+		{
+			worker = new Manager(id, name, dId);
+		}
+		else if (dId == 3)
+		{
+			worker = new Boss(id, name, dId);
+		}
+		this->m_EmpArry[index] = worker;
+		index++;
+	}
+	ifs.close();
+}
 WokerManager::~WokerManager()
 {
-	for (Woker* woker : this->m_EmpArry)
+	for (int i = 0; i < this->m_EmpNum; i++)
 	{
-		delete woker;
+		delete this->m_EmpArry[i];
 	}
-	this->m_EmpArry.clear();
+	this->m_EmpArry = nullptr;
 	this->m_EmpNum = 0;
 }
 //菜单展示
@@ -119,7 +162,7 @@ void WokerManager::Addnum()
 		//将原来空间下的数据,拷贝到新空间下
 		for (int i = 0;i < this->m_EmpNum;i++)
 		{
-			newSpace.at(static_cast<size_t>(i)) = this->m_EmpArry.at(static_cast<size_t>(i));
+			newSpace.at(static_cast<size_t>(i)) = this->m_EmpArry[i];
 		}
 		//批量添加新数据
 		for (int i = 0;i < addnum ; ++i)
@@ -172,7 +215,7 @@ void WokerManager::Addnum()
 		}
 		
 		//更新职工数组
-		this->m_EmpArry = newSpace;
+		this->m_EmpArry = newSpace.data();
 		//更改新的职工人数
 		this->m_EmpNum = newSize;
 		this->m_FileEmp = false;
