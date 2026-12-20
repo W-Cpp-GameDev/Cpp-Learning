@@ -38,6 +38,7 @@ WokerManager::WokerManager()
 	int num = this->getEmpNum();
 	cout << "当前职工人数为: " << num << endl;
 	this->m_EmpNum = num;
+	this->m_FileEmp = false;
 	//开辟空间
 	this->m_EmpArry = new Woker * [this->m_EmpNum];
 	//将文件中的数据保存到数组中
@@ -109,6 +110,25 @@ void WokerManager::init_Emp()
 	}
 	ifs.close();
 }
+//显示职工
+void WokerManager::Show_Emp()
+{
+	if (this->m_FileEmp)
+	{
+		cout << "文件不存在或记录为空" << endl;
+		system("pause");
+		system("cls");
+	}
+	else
+	{
+		for (int i = 0; i < this->m_EmpNum; i++)
+		{
+			this->m_EmpArry[i]->ShowInfo();
+		}
+	}
+	system("pause");
+	system("cls");
+}
 WokerManager::~WokerManager()
 {
 	for (int i = 0; i < this->m_EmpNum; i++)
@@ -158,11 +178,11 @@ void WokerManager::Addnum()
 		int newSize = this->m_EmpNum + addnum;//新空间大小 = 原来记录人数 + 新增人数
 
 		//开辟临时新空间
-		vector<Woker*> newSpace(static_cast<size_t>(newSize), NULL);
+		Woker** newSpace = new Woker * [static_cast<size_t>(newSize)]();
 		//将原来空间下的数据,拷贝到新空间下
 		for (int i = 0;i < this->m_EmpNum;i++)
 		{
-			newSpace.at(static_cast<size_t>(i)) = this->m_EmpArry[i];
+			newSpace[i] = this->m_EmpArry[i];
 		}
 		//批量添加新数据
 		for (int i = 0;i < addnum ; ++i)
@@ -210,12 +230,13 @@ void WokerManager::Addnum()
 				cout << "职工数量计算错误，添加已取消" << endl;
 				return;
 			}
-			newSpace.at(static_cast<size_t>(newIndex)) = woker;
+			newSpace[newIndex] = woker;
 
 		}
-		
+
 		//更新职工数组
-		this->m_EmpArry = newSpace.data();
+		delete[] this->m_EmpArry;
+		this->m_EmpArry = newSpace;
 		//更改新的职工人数
 		this->m_EmpNum = newSize;
 		this->m_FileEmp = false;

@@ -34,4 +34,6 @@ public:
 	int getEmpNum();
 	//初始化员工
 	void init_Emp();
+	//显示员工
+	void Show_Emp();
 };

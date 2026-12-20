@@ -1,0 +1,15 @@
+Chest Count=1800
+Watch Count=1835
+Aligned Count=1800
+Valid Count=1780
+Discard Count=20
+Discard Rate (%)=1.11111
+MAE=3.21573
+RMSE=4.56353
+Median Absolute Error=2
+Max Absolute Error=27
+Time of Max Error=1510
+Low Heart Rate Count=825
+High Heart Rate Count=955
+Low MAE=1.46182
+High MAE=4.73089

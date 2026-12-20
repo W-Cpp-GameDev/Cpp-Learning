@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="schoolwoker.vcxproj" />
+  <Project Path="schoolwoker.vcxproj" Id="d5b19705-d061-4300-8e4e-24b3734d2dd4" />
 </Solution>
