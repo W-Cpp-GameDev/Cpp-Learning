@@ -129,6 +129,48 @@ void WokerManager::Show_Emp()
 	system("pause");
 	system("cls");
 }
+void WokerManager::Del_Emp()
+{
+	if(this->m_FileEmp)
+	{
+		cout << "文件不存在" << endl;
+		return;
+	}
+	int	i = -1;
+	cout << "请输入您要删除的职工编号" << endl;
+	cin >> i;
+	int index = isExist(i);
+	if (index != -1)
+	{
+		delete this->m_EmpArry[index];
+		for (int j = index;j < this->m_EmpNum - 1;j++)
+		{
+			this->m_EmpArry[j] = this->m_EmpArry[j + 1];
+		}
+		this->m_EmpNum--;
+		this->save();
+		cout << "删除成功" << endl;
+	}
+	else
+	{
+		cout << "查无此人" << endl;
+	}
+	system("pause");
+	system("cls");
+}
+//判断职工是否存在,存在返回职工在数组中的位置,不存在返回-1
+int WokerManager::isExist(int id)
+{
+	int index = -1;
+	for (int i = 0;i < this->m_EmpNum;i++)
+	{
+		if (this->m_EmpArry[i]->m_Id == id)
+		{
+			return i;
+		}
+	}
+	return index;
+}
 WokerManager::~WokerManager()
 {
 	for (int i = 0; i < this->m_EmpNum; i++)

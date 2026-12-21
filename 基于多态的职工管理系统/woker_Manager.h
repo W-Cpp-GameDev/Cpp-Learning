@@ -36,4 +36,8 @@ public:
 	void init_Emp();
 	//显示员工
 	void Show_Emp();
+	//删除职工
+	void Del_Emp();
+	//判断职工是否存在,存在返回职工在数组中的位置,不存在返回-1
+	int isExist(int id);
 };
