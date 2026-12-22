@@ -1,6 +1,6 @@
 ﻿#include"woker_Manager.h"
 #include <limits>
-
+#include<iostream>
 WokerManager::WokerManager()
 {
 	this->m_EmpNum = 0;
@@ -170,6 +170,67 @@ int WokerManager::isExist(int id)
 		}
 	}
 	return index;
+}
+//修改职工
+void WokerManager::Mod_Emp()
+{
+	//判断文件是否存在
+	if (this->m_FileEmp)
+	{
+		cout << "文件不存在或记录为空" << endl;
+		return;
+	}
+	else
+	{
+		cout << "请输入您要修改的职工编号" << endl;
+		int newid;
+		cin >> newid;
+		//判断职工是否存在
+		int index = isExist(newid);
+		//如果存在,修改职工信息
+		if (index != -1)
+		{
+			//清空
+			delete this->m_EmpArry[index];
+			//这里可以添加修改职工信息的逻辑
+			cout << "请输入新的职工编号: ";
+			int newId;
+			string newName;
+			int newDeptId;
+			cin >> newId;
+			
+			cout << "请输入新的职工姓名: ";
+			cin >> newName;
+			
+			cout << "请输入新的职工部门编号: ";
+			cout << "1.普通职工 2.经理 3.老板" << endl;
+			cin >> newDeptId;
+			Woker* newWorker = nullptr;
+			switch (newDeptId)
+			{
+			case 1:
+				newWorker = new Employee(newId, newName, 1);
+				break;
+			case 2:
+				newWorker = new Manager(newId, newName, 2);
+				break;
+			case 3:
+				newWorker = new Boss(newId, newName, 3);
+				break;
+			default:
+				cout << "无效的部门编号，修改已取消" << endl;
+				return;
+			}	
+			cout << "修改成功" << endl;
+		}
+		else
+		{
+			cout << "查无此人" << endl;
+		}
+		system("pause");
+		system("cls");
+	}
+
 }
 WokerManager::~WokerManager()
 {
