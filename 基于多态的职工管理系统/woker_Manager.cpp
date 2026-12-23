@@ -190,18 +190,14 @@ void WokerManager::Mod_Emp()
 		//如果存在,修改职工信息
 		if (index != -1)
 		{
-			//清空
-			delete this->m_EmpArry[index];
-			//这里可以添加修改职工信息的逻辑
 			cout << "请输入新的职工编号: ";
 			int newId;
 			string newName;
 			int newDeptId;
 			cin >> newId;
-			
+
 			cout << "请输入新的职工姓名: ";
 			cin >> newName;
-			
 			cout << "请输入新的职工部门编号: ";
 			cout << "1.普通职工 2.经理 3.老板" << endl;
 			cin >> newDeptId;
@@ -220,7 +216,10 @@ void WokerManager::Mod_Emp()
 			default:
 				cout << "无效的部门编号，修改已取消" << endl;
 				return;
-			}	
+			}
+			delete this->m_EmpArry[index];
+			this->m_EmpArry[index] = newWorker;
+			this->save();
 			cout << "修改成功" << endl;
 		}
 		else
@@ -231,6 +230,70 @@ void WokerManager::Mod_Emp()
 		system("cls");
 	}
 
+}
+///查找职工
+void WokerManager::Find()
+{
+	//是否能打开文件
+	if (this->m_FileEmp)
+	{
+		cout << "文件无法打开或为空" << endl;
+		system("pause");
+		system("cls");
+		return;
+	}
+
+	cout << "请选择您要查找的方式" << endl;
+	cout << "1 按编号查找  -  2 按名字查找" << endl;
+	int select = 0;
+	cin >> select;
+
+	bool found = false;
+	switch (select)
+	{
+	case 1:
+	{
+		cout << "请输入您要查找的编号" << endl;
+		int id;
+		cin >> id;
+		int index = this->isExist(id);
+		if (index == -1)
+		{
+			cout << "查无此人，请重新输入" << endl;
+		}
+		else
+		{
+			this->m_EmpArry[index]->ShowInfo();
+			found = true;
+		}
+		break;
+	}
+	case 2:
+	{
+		cout << "请输入您要查找的姓名" << endl;
+		string name;
+		cin >> name;
+		for (int i = 0; i < this->m_EmpNum; i++)
+		{
+			if (this->m_EmpArry[i]->m_name == name)
+			{
+				this->m_EmpArry[i]->ShowInfo();
+				found = true;
+			}
+		}
+		if (!found)
+		{
+			cout << "查无此人，请重新输入" << endl;
+		}
+		break;
+	}
+	default:
+		cout << "无效的查找方式" << endl;
+		break;
+	}
+
+	system("pause");
+	system("cls");
 }
 WokerManager::~WokerManager()
 {
