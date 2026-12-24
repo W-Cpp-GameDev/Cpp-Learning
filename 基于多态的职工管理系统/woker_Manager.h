@@ -44,4 +44,6 @@ public:
 	void Mod_Emp();
 	///查找职工
 	void Find();
+	//按编号排序
+	void Sort_Emp();
 };

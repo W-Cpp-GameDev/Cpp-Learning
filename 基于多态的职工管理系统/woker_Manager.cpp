@@ -295,6 +295,55 @@ void WokerManager::Find()
 	system("pause");
 	system("cls");
 }
+//按编号排序
+void WokerManager::Sort_Emp()
+{
+	//文件是否能打开或为空
+	if (this->m_FileEmp)
+	{
+		cout << "error" << endl;
+		system("pause");
+		system("cls");
+	}
+	else
+	{
+		cout << "请选择排序方式" << endl;
+		cout << "1.按编号升序" << endl;
+		cout << "2.按编号降序" << endl;
+		int select = 0;
+		cin >> select;
+		for (int i = 0;i < this->m_EmpNum;i++)
+		{
+			int minOrmax = i;
+			for (int j = i + 1;j < this->m_EmpNum;j++)
+			{
+				if (select == 1)
+				{
+					if (this->m_EmpArry[minOrmax]->m_Id > this->m_EmpArry[j]->m_Id)
+					{
+						minOrmax = j;
+					}
+					
+				}
+				else
+				{
+					if (this->m_EmpArry[minOrmax]->m_Id < this->m_EmpArry[j]->m_Id)
+					{
+						minOrmax = j;
+					}
+				}
+				if (i != minOrmax)
+				{
+					Woker* temp = this->m_EmpArry[i];
+					this->m_EmpArry[i] = this->m_EmpArry[minOrmax];
+					this->m_EmpArry[minOrmax] = temp;
+				}
+			}
+		}
+		this->save();
+		this->Show_Emp();
+	}
+}
 WokerManager::~WokerManager()
 {
 	for (int i = 0; i < this->m_EmpNum; i++)
