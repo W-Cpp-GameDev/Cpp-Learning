@@ -50,6 +50,7 @@ int main()
 			wm.Sort_Emp();
 			break;
 		case 7://清空文档
+			wm.clean_file();
 			break;
 		default:
 			system("cls");

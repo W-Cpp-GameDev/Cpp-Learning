@@ -46,4 +46,6 @@ public:
 	void Find();
 	//按编号排序
 	void Sort_Emp();
+	//清空文件
+	void clean_file();
 };

@@ -344,6 +344,40 @@ void WokerManager::Sort_Emp()
 		this->Show_Emp();
 	}
 }
+//清空文件
+void WokerManager::clean_file()
+{
+	cout << "确定要清空文件么" << endl;
+	cout << "1.确定" << endl;
+	cout << "2.返回" << endl;
+	int select = 0;
+	cin >> select;
+	if (select == 1)
+	{
+		ofstream ofs(FILENAME, ios::trunc);//删除文件后重建
+		ofs.close();
+		if (this->m_EmpArry != NULL)
+		{
+			//删除堆区的每个职工对象
+			for (int i = 0;i < this->m_EmpNum;i++)
+			{
+				delete this->m_EmpArry[i];
+				this->m_EmpArry[i] = NULL;
+			}
+			//删除堆区数组指针
+			delete[] this->m_EmpArry;
+			this->m_EmpArry = NULL;
+			this->m_EmpNum = 0;
+			this->m_FileEmp = true;
+		}
+		cout << "清空成功" << endl;
+	}
+	else
+	{
+		system("pause");
+		system("cls");
+	}
+}
 WokerManager::~WokerManager()
 {
 	for (int i = 0; i < this->m_EmpNum; i++)
