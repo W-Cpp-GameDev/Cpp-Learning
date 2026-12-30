@@ -38,5 +38,8 @@ int main()
 {
 	test();
 	test01();
+	string s = "sport_ai_2026";
+
+	cout << s.size() << " " << s.substr(6, 2) << endl;
 	return 0;
 }
